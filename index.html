@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a2b33">
+<meta name="robots" content="noindex, nofollow">
+<title>On Point Crew</title>
+<style>
+  html,body{margin:0;height:100%;background:#eef3f5;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  iframe{position:fixed;inset:0;width:100%;height:100%;border:0;display:block}
+  #wait{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#0a2b33;font-size:15px}
+</style>
+</head>
+<body>
+<div id="wait">Loading the On Point crew app…</div>
+<script>
+  // The crew app runs on Google Apps Script. This page shows it full screen, without Google's
+  // "created by a Google Apps Script user" banner. Links like ?r=…&g=…&a=… (Accept / Decline
+  // buttons in crew emails) are passed straight through to the app.
+  var APP = 'https://script.google.com/macros/s/AKfycbxQVgYg85vHzc_K-8bLSMK8osu2RkGbxRyeHbYKrPUQKqb43kcDWT1hVTW6_zN2XBil/exec';
+  var f = document.createElement('iframe');
+  f.src = APP + (location.search || '');
+  f.title = 'On Point crew app';
+  f.allow = 'clipboard-write; fullscreen';
+  f.onload = function () { var w = document.getElementById('wait'); if (w) w.remove(); };
+  document.body.appendChild(f);
+</script>
+<noscript>Turn on JavaScript to use the On Point crew app.</noscript>
+</body>
+</html>
